@@ -31,4 +31,4 @@ docker build \
   --build-arg S6_OL_MAJOR_VERSION="${S6_OL_MAJOR_VERSION}" \
   --build-arg S6_OL_TARBALL_V_FLAG="${S6_OL_TARBALL_V_FLAG}" \
   --progress=plain \
-  -t beer-s6-rc .
+  -t beer-v3 .
