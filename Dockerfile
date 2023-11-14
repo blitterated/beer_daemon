@@ -1,8 +1,11 @@
+# syntax=docker/dockerfile:1
+
 ARG S6_OL_VERSION
 ARG S6_OL_VERSION
 ARG S6_OL_MAJOR_VERSION
 ARG S6_OL_TARBALL_V_FLAG
 ARG S6_OL_SUPERVISION
+
 FROM ubuntu as build_base
 RUN apt update && apt --yes upgrade && \
     apt install --yes tar xz-utils
@@ -28,14 +31,20 @@ ARG S6_OL_VERSION
 ARG S6_OL_DOWNLOAD_URL="https://github.com/just-containers/s6-overlay/releases/download/v${S6_OL_VERSION}"
 
 WORKDIR /tmp
+
 ADD ${S6_OL_DOWNLOAD_URL}/${S6_OL_NOARCH_TARBALL} /tmp
-RUN tar -C / -Jxpf /tmp/${S6_OL_NOARCH_TARBALL}
 ADD ${S6_OL_DOWNLOAD_URL}/${S6_OL_ARCH_TARBALL} /tmp
-RUN tar -C / -Jxpf /tmp/${S6_OL_ARCH_TARBALL}
+
+RUN <<EOT bash
+  tar -C / -Jxpf /tmp/${S6_OL_NOARCH_TARBALL}
+  tar -C / -Jxpf /tmp/${S6_OL_ARCH_TARBALL}
+EOT
 
 # delete tarballs in /tmp
-RUN rm ${S6_OL_NOARCH_TARBALL}
-RUN rm ${S6_OL_ARCH_TARBALL}
+RUN <<EOT bash
+  rm ${S6_OL_NOARCH_TARBALL}
+  rm ${S6_OL_ARCH_TARBALL}
+EOT
 
 WORKDIR /root
 
