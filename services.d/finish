@@ -1,0 +1,2 @@
+#!/usr/bin/env -S with-contenv execlineb
+echo You don't have to go home, but you can't stay here!
