@@ -254,3 +254,26 @@ Table key:
 | versioned   | The release's tarballs have the version in their filenames     |
 | compression | The compression used for the release's tarballs                |
 
+
+## Build clean and run
+
+v2 s6-overlay
+
+```sh
+docker builder prune -af && ./build-v2.sh
+docker run -it --rm beer-v2 /bin/bash
+```
+
+v3 s6-overlay legacy
+
+```sh
+docker builder prune -af && ./build-v3-legacy.sh
+docker run -it --rm beer-v3-legacy /bin/bash
+```
+
+v3 s6-overlay
+
+```sh
+docker builder prune -af && ./build-v3.sh
+docker run -it --rm beer-v3 /bin/bash
+```
