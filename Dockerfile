@@ -18,20 +18,25 @@ ONBUILD ARG S6_OL_ARCH="x86_64"
 FROM build_base as build_arm64
 ONBUILD ARG S6_OL_ARCH="aarch64"
 
-# Build: build tarball file name, no version
-FROM build_${BUILDARCH} as build_no_ver
+# Build: build tarball file name, no version for version 2
+FROM build_${BUILDARCH} as build_no_ver_v2
+ARG S6_OL_VERSION
+ONBUILD ARG S6_OL_ARCH_TARBALL="s6-overlay-${S6_OL_ARCH}.tar.gz"
+
+# Build: build tarball file name, no version for version 3
+FROM build_${BUILDARCH} as build_no_ver_v3
 ARG S6_OL_VERSION
 ONBUILD ARG S6_OL_NOARCH_TARBALL="s6-overlay-noarch.tar.xz"
 ONBUILD ARG S6_OL_ARCH_TARBALL="s6-overlay-${S6_OL_ARCH}.tar.xz"
 
-# Build: build tarball file name with version
-FROM build_${BUILDARCH} as build_has_ver
+# Build: build tarball file name with version for version 3
+FROM build_${BUILDARCH} as build_has_ver_v3
 ARG S6_OL_VERSION
 ONBUILD ARG S6_OL_NOARCH_TARBALL="s6-overlay-noarch-${S6_OL_VERSION}.tar.xz"
 ONBUILD ARG S6_OL_ARCH_TARBALL="s6-overlay-${S6_OL_ARCH}-${S6_OL_VERSION}.tar.xz"
 
 # Build: download and install s6 tarball(s) for version 2
-FROM build_${S6_OL_TARBALL_V_FLAG} as build_tarball_v2
+FROM build_${S6_OL_TARBALL_V_FLAG}_v2 as build_tarball_v2
 ARG S6_OL_VERSION
 ARG S6_OL_DOWNLOAD_URL="https://github.com/just-containers/s6-overlay/releases/download/v${S6_OL_VERSION}"
 
@@ -40,12 +45,18 @@ WORKDIR /tmp
 ADD ${S6_OL_DOWNLOAD_URL}/${S6_OL_ARCH_TARBALL} /tmp
 
 RUN <<EOT bash
-  tar -C / -Jxpf /tmp/${S6_OL_ARCH_TARBALL}
+  set -xe
+
+  # https://github.com/just-containers/s6-overlay/tree/v2.2.0.3#installation
+  # For CentOS 7, Ubuntu 20.04, and distros that have /bin as a symlink to /usr/bin
+  tar xzf ${S6_OL_ARCH_TARBALL} -C / --exclude="./bin"
+  tar xzf ${S6_OL_ARCH_TARBALL} -C /usr ./bin
+
   rm ${S6_OL_ARCH_TARBALL}
 EOT
 
 # Build: download and install s6 tarball(s) for version 3
-FROM build_${S6_OL_TARBALL_V_FLAG} as build_tarball_v3
+FROM build_${S6_OL_TARBALL_V_FLAG}_v3 as build_tarball_v3
 ARG S6_OL_VERSION
 ARG S6_OL_DOWNLOAD_URL="https://github.com/just-containers/s6-overlay/releases/download/v${S6_OL_VERSION}"
 
@@ -55,11 +66,10 @@ ADD ${S6_OL_DOWNLOAD_URL}/${S6_OL_NOARCH_TARBALL} /tmp
 ADD ${S6_OL_DOWNLOAD_URL}/${S6_OL_ARCH_TARBALL} /tmp
 
 RUN <<EOT bash
+  set -xe
   tar -C / -Jxpf /tmp/${S6_OL_NOARCH_TARBALL}
   tar -C / -Jxpf /tmp/${S6_OL_ARCH_TARBALL}
-EOT
 
-RUN <<EOT bash
   rm ${S6_OL_NOARCH_TARBALL}
   rm ${S6_OL_ARCH_TARBALL}
 EOT
@@ -83,6 +93,7 @@ COPY services.d/finish /etc/services.d/beer/finish
 COPY beer.sh /opt/beer/beer.sh
 
 RUN <<EOT bash
+  set -xe
   chmod +x /etc/services.d/beer/run
   chmod +x /etc/services.d/beer/finish
   sed -i '$ s|$|:/opt/beer/|' /etc/s6-overlay/config/global_path
@@ -98,6 +109,7 @@ COPY s6-rc.d/beer /etc/s6-overlay/s6-rc.d/user/contents.d/beer
 COPY beer.sh /opt/beer/beer.sh
 
 RUN <<EOT bash
+  set -xe
   chmod +x /etc/s6-overlay/s6-rc.d/beer/run
   chmod +x /etc/s6-overlay/s6-rc.d/beer/finish
 EOT
