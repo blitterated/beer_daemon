@@ -246,10 +246,11 @@ Table is current as of 3.1.6.0. Versions lower than 2.0.0.0 are not considered.
 
 Table key:
 
-|   Field   | Description |
-| --------- | ----------- |
-| Version   | Conditions to match a version to the following characteristics |
-| arch      | Matching release has an architecture specific tarball          |
-| noarch    | Matching release also has an non-architecture specific tarball |
-| versioned | The release's tarballs have the version in their filenames     |
+|   Field     | Description |
+| ----------- | ----------- |
+| Version     | Conditions to match a version to the following characteristics |
+| arch        | Matching release has an architecture specific tarball          |
+| noarch      | Matching release also has an non-architecture specific tarball |
+| versioned   | The release's tarballs have the version in their filenames     |
+| compression | The compression used for the release's tarballs                |
 
