@@ -231,18 +231,18 @@ docker run -it --rm --entrypoint /bin/bash beer-v2
 ```
 
 
-## Tarball file name and availability
+## Tarball version, differences, and availability
 
 Table is current as of 3.1.6.0. Versions lower than 2.0.0.0 are not considered.
 
-|           Version            | arch | noarch | versioned |
-| ---------------------------- |:----:|:------:|:---------:|
-| >= 3.1.0.0                   |  T   |   T    |      F    |
-| >  3.0.0.2-1 && < 3.1.0.0    |  T   |   T    |      T    |
-| =  3.0.0.2-1                 |  F   |   F    |      X    |
-| >  3.0.0.0 && < 3.0.0.2-1    |  T   |   T    |      T    |
-| =  3.0.0.0                   |  F   |   F    |      X    |
-| <  3.0.0.0                   |  T   |   F    |      F    |
+|           Version            | arch | noarch | versioned | compression |
+| ---------------------------- |:----:|:------:|:---------:|:-----------:|
+| >= 3.1.0.0                   |   T  |    T   |     F     |      xz     |
+| >  3.0.0.2-1 && < 3.1.0.0    |   T  |    T   |     T     |      xz     |
+| =  3.0.0.2-1                 |   F  |    F   |           |             |
+| >  3.0.0.0 && < 3.0.0.2-1    |   T  |    T   |     T     |      xz     |
+| =  3.0.0.0                   |   F  |    F   |           |             |
+| <  3.0.0.0                   |   T  |    F   |     F     |      gz     |
 
 Table key:
 
