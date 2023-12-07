@@ -44,9 +44,7 @@ WORKDIR /tmp
 
 ADD ${S6_OL_DOWNLOAD_URL}/${S6_OL_ARCH_TARBALL} /tmp
 
-RUN <<EOT bash
-  set -xe
-
+RUN <<EOT bash -xe
   # https://github.com/just-containers/s6-overlay/tree/v2.2.0.3#installation
   # For CentOS 7, Ubuntu 20.04, and distros that have /bin as a symlink to /usr/bin
   tar xzf ${S6_OL_ARCH_TARBALL} -C / --exclude="./bin"
@@ -65,8 +63,7 @@ WORKDIR /tmp
 ADD ${S6_OL_DOWNLOAD_URL}/${S6_OL_NOARCH_TARBALL} /tmp
 ADD ${S6_OL_DOWNLOAD_URL}/${S6_OL_ARCH_TARBALL} /tmp
 
-RUN <<EOT bash
-  set -xe
+RUN <<EOT bash -xe
   tar -C / -Jxpf /tmp/${S6_OL_NOARCH_TARBALL}
   tar -C / -Jxpf /tmp/${S6_OL_ARCH_TARBALL}
 
@@ -92,8 +89,7 @@ COPY services.d/run /etc/services.d/beer/run
 COPY services.d/finish /etc/services.d/beer/finish
 COPY beer.sh /opt/beer/beer.sh
 
-RUN <<EOT bash
-  set -xe
+RUN <<EOT bash -xe
   chmod +x /etc/services.d/beer/run
   chmod +x /etc/services.d/beer/finish
   sed -i '$ s|$|:/opt/beer/|' /etc/s6-overlay/config/global_path
@@ -108,8 +104,7 @@ COPY s6-rc.d/finish /etc/s6-overlay/s6-rc.d/beer/finish
 COPY s6-rc.d/beer /etc/s6-overlay/s6-rc.d/user/contents.d/beer
 COPY beer.sh /opt/beer/beer.sh
 
-RUN <<EOT bash
-  set -xe
+RUN <<EOT bash -xe
   chmod +x /etc/s6-overlay/s6-rc.d/beer/run
   chmod +x /etc/s6-overlay/s6-rc.d/beer/finish
 EOT
