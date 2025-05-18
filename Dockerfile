@@ -18,6 +18,9 @@ ONBUILD ARG S6_OL_ARCH="x86_64"
 FROM build_base as build_arm64
 ONBUILD ARG S6_OL_ARCH="aarch64"
 
+# The following three FROMs use BUILDARCH which comes for free with BuildKit.
+# https://docs.docker.com/engine/reference/builder/#automatic-platform-args-in-the-global-scope
+
 # Build: build tarball file name, no version for version 2
 FROM build_${BUILDARCH} as build_no_ver_v2
 ARG S6_OL_VERSION
